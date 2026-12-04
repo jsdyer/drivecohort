@@ -12,6 +12,30 @@ const versions = [0, 0];
 let dataset, models, timeline = [], activeModel;
 const initial = 'ST12000NM0007';
 
+function drawRates() {
+  const peak = Math.max(...timeline.map(({row}) => row?.afr ?? 0));
+  const bars = timeline.map(({quarter, row}) => {
+    const button = create('button');
+    button.type = 'button';
+    button.value = quarter.id;
+    button.setAttribute('aria-controls', 'metrics');
+    const track = create('span');
+    track.className = row ? 'track' : 'gap';
+    const fill = create('span');
+    fill.style.width = (row && peak ? 100 * row.afr / peak : 0) + '%';
+    track.append(fill);
+    button.append(create('span', periodLabel(quarter.id)), track, create('span', row ? row.afr.toFixed(2) + '%' : 'No data'));
+    button.addEventListener('click', () => {
+      byId('quarter').value = quarter.id;
+      drawQuarter();
+      byId('quarter').focus();
+      byId('modelname').scrollIntoView({block:'start'});
+    });
+    return button;
+  });
+  byId('rates').replaceChildren(...bars);
+}
+
 function drawQuarter() {
   if (!activeModel) return;
   const selected = timeline.find(({quarter}) => quarter.id === byId('quarter').value);
@@ -22,7 +46,10 @@ function drawQuarter() {
     text('afr', row.afr.toFixed(2) + '%');
     for (const id of ['drives', 'days', 'failures']) text(id, format.format(row[id]));
   } else text('empty', 'This model has no published cohort for the selected quarter.');
-  byId('rowSource').replaceChildren(create('span', quarter.start + ' — ' + quarter.end), link('Open Backblaze table ↗', quarter.source));
+  const params = new URLSearchParams({model: activeModel.model, quarter: quarter.id});
+  byId('rowSource').replaceChildren(create('span', quarter.start + ' — ' + quarter.end),
+    link('Open Backblaze table ↗', quarter.source), link('Link to this model and quarter', '?' + params + '#fleet'));
+  for (const button of byId('rates').children) button.setAttribute('aria-pressed', String(button.value === quarter.id));
   const tbody = byId('trends');
   tbody.replaceChildren();
   for (const period of [...timeline].reverse()) {
@@ -66,6 +93,7 @@ function selectModel(input, requestedQuarter) {
   byId('quarter').replaceChildren();
   for (const { quarter } of [...timeline].reverse()) byId('quarter').append(new Option(periodLabel(quarter.id), quarter.id));
   byId('quarter').value = timeline.some(x => x.quarter.id === requestedQuarter) ? requestedQuarter : timeline.filter(x => x.row).at(-1).quarter.id;
+  drawRates();
   drawQuarter();
 }
 
@@ -86,7 +114,9 @@ function showReports() {
   }
   if (check.note) messages.push(check.note);
   text('reportMsg', messages.join('\n'));
-  if ((!a && !b) || (a && b && !check.ready)) return;
+  const confirm = check.ready && (!a.serial || !b.serial);
+  show('confirmLabel', confirm);
+  if ((!a && !b) || (a && b && !check.ready) || (confirm && !byId('sameDisk').checked)) return;
   const keys = new Set([...(a?.readings.keys() ?? []), ...(b?.readings.keys() ?? [])]);
   if (!keys.size) {
     tableWrap.append(create('p', 'No supported numeric SMART readings were available.'));
@@ -116,6 +146,7 @@ function showReports() {
 async function importFile(i) {
   const ticket = ++versions[i];
   const file = byId('file' + i).files[0];
+  byId('sameDisk').checked = false;
   reports[i] = null;
   errors[i] = '';
   showReports();
@@ -136,7 +167,9 @@ async function importFile(i) {
 }
 
 for (const i of [0,1]) byId('file' + i).addEventListener('change', () => importFile(i));
+byId('sameDisk').addEventListener('change', showReports);
 byId('clear').addEventListener('click', () => {
+  byId('sameDisk').checked = false;
   for (const i of [0,1]) {
     ++versions[i];
     reports[i] = null;
@@ -173,10 +206,21 @@ try {
   text('coverage', periodLabel(quarters[0].id) + ' – ' + periodLabel(quarters.at(-1).id));
   text('scope', status.models + ' models · ' + status.quarters + ' quarters');
   text('edition', 'Published scope: ' + status.start + ' through ' + status.end + '. Retrieved ' + status.retrieved + ' · ' + status.rows + ' quarterly model rows.');
-  selectModel((reports[1] ?? reports[0])?.model ?? initial);
+  const params = new URLSearchParams(location.search);
+  const report = reports[1] ?? reports[0];
+  const period = params.get('quarter');
+  selectModel(report?.model ?? (params.get('model') || initial), report ? null : period);
+  if (!report && period && activeModel && byId('quarter').value !== period) {
+    const warning = create('p', 'That linked quarter is unavailable. Showing the latest published quarter for this model.');
+    warning.setAttribute('role', 'status');
+    byId('lookup').after(warning);
+    byId('fleet').addEventListener('change', () => warning.remove(), {once:true});
+    byId('fleet').addEventListener('click', () => warning.remove(), {once:true});
+  }
   showReports();
   show('fleet', true);
   show('loading', false);
+  if (location.hash === '#fleet') byId('fleet').scrollIntoView();
 } catch {
   text('loading', 'The public cohort snapshot could not be opened. Reload the page to try again. Local report readings are still available.');
   text('coverage', 'Snapshot unavailable');

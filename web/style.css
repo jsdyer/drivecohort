@@ -546,3 +546,20 @@ footer {
   .bar { gap: 10px; }
   .panel p, .sourcebar, .links { overflow-wrap: anywhere; }
 }
+
+#rates { display:grid; gap:3px; margin:1rem 0; }
+#rates button {
+  display:grid; grid-template-columns:5em minmax(0,1fr) 5em; align-items:center;
+  gap:8px; min-height:44px; padding:5px 9px; text-align:left;
+  color:var(--ink); background:white; border:1px solid transparent;
+  font-variant-numeric:tabular-nums;
+}
+#rates button:hover, #rates button[aria-pressed=true] {
+  background:#eef8ef; border-color:var(--teal);
+}
+#rates button > :last-child { text-align:right; }
+#rates .track { background:#e1eae5; }
+#rates .track span { display:block; height:14px; background:var(--teal); }
+#rates .gap { border-top:1px dashed var(--sub); }
+#modelname { overflow-wrap:anywhere; scroll-margin-top:3rem; }
+#confirmLabel:not([hidden]) { display:block; margin:1rem 0; }
