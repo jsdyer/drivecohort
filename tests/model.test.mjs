@@ -35,3 +35,15 @@ test('private file comparison requires consistent identities and chronological o
   assert.match(comparison(a,{...b,serial:''},models).note,/omits/);
   assert.throws(() => readSmart({model_name:'something'}));
 });
+
+import {directory,filterDirectory} from '../web/model.mjs';
+test('raw labels retain distinct counts and never extend the published rate series',()=>{
+  const input=[{model:'TOSHIBA MG08ACA16TE',days:3},{model:'MG08ACA16TE',days:4},
+    {model:'TOSHIBA MG08ACA16TE-X',bytes:16000900000000}];
+  const items=directory(quarters,input);
+  assert.equal(exactMatch('MG08ACA16TE',items).raw.length,2);
+  assert.equal(exactMatch('MG08ACA16TE-X',items).published,false);
+  assert.equal(filterDirectory(items,'mg08','16','extra').length,1);
+  assert.equal(filterDirectory(items,'mg08','16','published').length,models.filter(m=>m.model.startsWith('MG08') && m.tb===16).length);
+  assert.equal(items.length,models.length+1);
+});

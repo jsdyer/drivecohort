@@ -1,0 +1,575 @@
+{
+  "period": "2026-Q2",
+  "retrieved": "2026-12-04",
+  "source": "https://f001.backblazeb2.com/file/Backblaze-Hard-Drive-Data/data_Q2_2026.zip",
+  "sha256": "b30be47290580c1aee9a5155afadc97c26e36220722bc5ee689108e949c74acc",
+  "rows": [
+    {
+      "model": "CT250MX500SSD1",
+      "days": 63155,
+      "failures": 0,
+      "drives": 691,
+      "bytes": 250059350016
+    },
+    {
+      "model": "DELLBOSS VD",
+      "days": 39208,
+      "failures": 0,
+      "drives": 430,
+      "bytes": 480036847616
+    },
+    {
+      "model": "HGST HUH721010ALE600",
+      "days": 1819,
+      "failures": 0,
+      "drives": 20,
+      "bytes": 10000831348736
+    },
+    {
+      "model": "HGST HUH721212ALE600",
+      "days": 236107,
+      "failures": 8,
+      "drives": 2591,
+      "bytes": 12000138625024
+    },
+    {
+      "model": "HGST HUH721212ALE604",
+      "days": 1190182,
+      "failures": 110,
+      "drives": 13057,
+      "bytes": 12000138625024
+    },
+    {
+      "model": "HGST HUH721212ALN604",
+      "days": 861297,
+      "failures": 180,
+      "drives": 9397,
+      "bytes": 12000138625024
+    },
+    {
+      "model": "HGST HUH728080ALE600",
+      "days": 9491,
+      "failures": 1,
+      "drives": 103,
+      "bytes": 8001563222016
+    },
+    {
+      "model": "HGST HUH728080ALE604",
+      "days": 6324,
+      "failures": 1,
+      "drives": 70,
+      "bytes": 8001563222016
+    },
+    {
+      "model": "HGST HUS728T8TALE6L4",
+      "days": 1638,
+      "failures": 0,
+      "drives": 18,
+      "bytes": 8001563222016
+    },
+    {
+      "model": "MTFDDAV240TCB",
+      "days": 7774,
+      "failures": 0,
+      "drives": 86,
+      "bytes": 240057409536
+    },
+    {
+      "model": "MTFDDAV480TCB",
+      "days": 182,
+      "failures": 0,
+      "drives": 2,
+      "bytes": 480103981056
+    },
+    {
+      "model": "Micron 5300 MTFDDAK480TDS",
+      "days": 316,
+      "failures": 0,
+      "drives": 4,
+      "bytes": 480103981056
+    },
+    {
+      "model": "Micron 5400 MTFDDAK480TGA",
+      "days": 215,
+      "failures": 0,
+      "drives": 4,
+      "bytes": 480103981056
+    },
+    {
+      "model": "SSDSCKKB240GZR",
+      "days": 91,
+      "failures": 0,
+      "drives": 1,
+      "bytes": 240057409536
+    },
+    {
+      "model": "SSDSCKKB480G8R",
+      "days": 91,
+      "failures": 0,
+      "drives": 1,
+      "bytes": 480103981056
+    },
+    {
+      "model": "ST10000NM001G",
+      "days": 2544,
+      "failures": 0,
+      "drives": 28,
+      "bytes": 10000831348736
+    },
+    {
+      "model": "ST10000NM0086",
+      "days": 86092,
+      "failures": 23,
+      "drives": 936,
+      "bytes": 10000831348736
+    },
+    {
+      "model": "ST1000LM024 HN",
+      "days": 50,
+      "failures": 0,
+      "drives": 0,
+      "bytes": 1000204886016
+    },
+    {
+      "model": "ST12000NM0007",
+      "days": 87496,
+      "failures": 10,
+      "drives": 957,
+      "bytes": 12000138625024
+    },
+    {
+      "model": "ST12000NM0008",
+      "days": 1671057,
+      "failures": 145,
+      "drives": 18363,
+      "bytes": 12000138625024
+    },
+    {
+      "model": "ST12000NM000J",
+      "days": 97746,
+      "failures": 0,
+      "drives": 1079,
+      "bytes": 12000138625024
+    },
+    {
+      "model": "ST12000NM001G",
+      "days": 1193856,
+      "failures": 44,
+      "drives": 13072,
+      "bytes": 12000138625024
+    },
+    {
+      "model": "ST12000NM002H",
+      "days": 230,
+      "failures": 0,
+      "drives": 3,
+      "bytes": 12000138625024
+    },
+    {
+      "model": "ST12000NM003G",
+      "days": 2545,
+      "failures": 0,
+      "drives": 28,
+      "bytes": 12000138625024
+    },
+    {
+      "model": "ST12000NM0117",
+      "days": 543,
+      "failures": 0,
+      "drives": 6,
+      "bytes": 12000138625024
+    },
+    {
+      "model": "ST14000NM000J",
+      "days": 43349,
+      "failures": 0,
+      "drives": 496,
+      "bytes": 14000519643136
+    },
+    {
+      "model": "ST14000NM0018",
+      "days": 5582,
+      "failures": 1,
+      "drives": 61,
+      "bytes": 14000519643136
+    },
+    {
+      "model": "ST14000NM001G",
+      "days": 949396,
+      "failures": 39,
+      "drives": 10455,
+      "bytes": 14000519643136
+    },
+    {
+      "model": "ST14000NM002J",
+      "days": 2273,
+      "failures": 0,
+      "drives": 25,
+      "bytes": 14000519643136
+    },
+    {
+      "model": "ST14000NM0138",
+      "days": 110410,
+      "failures": 25,
+      "drives": 1211,
+      "bytes": 14000519643136
+    },
+    {
+      "model": "ST16000NM000G",
+      "days": 1369,
+      "failures": 1,
+      "drives": 15,
+      "bytes": 16000900661248
+    },
+    {
+      "model": "ST16000NM000J",
+      "days": 14221,
+      "failures": 1,
+      "drives": 167,
+      "bytes": 16000900661248
+    },
+    {
+      "model": "ST16000NM001G",
+      "days": 3162117,
+      "failures": 57,
+      "drives": 34998,
+      "bytes": 16000900661248
+    },
+    {
+      "model": "ST16000NM002H",
+      "days": 2240,
+      "failures": 1,
+      "drives": 32,
+      "bytes": 16000900661248
+    },
+    {
+      "model": "ST16000NM002J",
+      "days": 42086,
+      "failures": 4,
+      "drives": 463,
+      "bytes": 16000900661248
+    },
+    {
+      "model": "ST16000NM005G",
+      "days": 2275,
+      "failures": 0,
+      "drives": 25,
+      "bytes": 16000900661248
+    },
+    {
+      "model": "ST18000NM000J",
+      "days": 6172,
+      "failures": 0,
+      "drives": 66,
+      "bytes": 18000207937536
+    },
+    {
+      "model": "ST24000NM002H",
+      "days": 861587,
+      "failures": 82,
+      "drives": 9482,
+      "bytes": 24000277250048
+    },
+    {
+      "model": "ST500LM012 HN",
+      "days": 4838,
+      "failures": 0,
+      "drives": 52,
+      "bytes": 500107862016
+    },
+    {
+      "model": "ST500LM021",
+      "days": 2002,
+      "failures": 0,
+      "drives": 22,
+      "bytes": 500107862016
+    },
+    {
+      "model": "ST500LM030",
+      "days": 13910,
+      "failures": 0,
+      "drives": 152,
+      "bytes": 500107862016
+    },
+    {
+      "model": "ST8000DM002",
+      "days": 563210,
+      "failures": 38,
+      "drives": 5968,
+      "bytes": 8001563222016
+    },
+    {
+      "model": "ST8000DM005",
+      "days": 1615,
+      "failures": 0,
+      "drives": 17,
+      "bytes": 8001563222016
+    },
+    {
+      "model": "ST8000NM000A",
+      "days": 21499,
+      "failures": 0,
+      "drives": 237,
+      "bytes": 8001563222016
+    },
+    {
+      "model": "ST8000NM0055",
+      "days": 1177541,
+      "failures": 112,
+      "drives": 12874,
+      "bytes": 8001563222016
+    },
+    {
+      "model": "Samsung SSD 850 EVO 1TB",
+      "days": 182,
+      "failures": 0,
+      "drives": 2,
+      "bytes": 1000204886016
+    },
+    {
+      "model": "Samsung SSD 850 PRO 1TB",
+      "days": 91,
+      "failures": 0,
+      "drives": 1,
+      "bytes": 1024209543168
+    },
+    {
+      "model": "Samsung SSD 860 PRO 2TB",
+      "days": 204,
+      "failures": 0,
+      "drives": 3,
+      "bytes": 2048408248320
+    },
+    {
+      "model": "Samsung SSD 870 EVO 2TB",
+      "days": 91,
+      "failures": 0,
+      "drives": 1,
+      "bytes": 2000398934016
+    },
+    {
+      "model": "Seagate BarraCuda 120 SSD ZA250CM10003",
+      "days": 97347,
+      "failures": 0,
+      "drives": 1071,
+      "bytes": 250059350016
+    },
+    {
+      "model": "Seagate BarraCuda 120 SSD ZA500CM10003",
+      "days": 273,
+      "failures": 0,
+      "drives": 3,
+      "bytes": 500107862016
+    },
+    {
+      "model": "Seagate BarraCuda SSD ZA2000CM10002",
+      "days": 182,
+      "failures": 0,
+      "drives": 2,
+      "bytes": 2000398934016
+    },
+    {
+      "model": "Seagate BarraCuda SSD ZA250CM10002",
+      "days": 42444,
+      "failures": 0,
+      "drives": 464,
+      "bytes": 250059350016
+    },
+    {
+      "model": "Seagate BarraCuda SSD ZA500CM10002",
+      "days": 950,
+      "failures": 0,
+      "drives": 11,
+      "bytes": 500107862016
+    },
+    {
+      "model": "Seagate FireCuda 120 SSD ZA500GM10001",
+      "days": 529,
+      "failures": 0,
+      "drives": 5,
+      "bytes": 500107862016
+    },
+    {
+      "model": "Seagate IronWolf ZA250NM10002",
+      "days": 17765,
+      "failures": 0,
+      "drives": 201,
+      "bytes": 250059350016
+    },
+    {
+      "model": "Seagate SSD",
+      "days": 8759,
+      "failures": 0,
+      "drives": 95,
+      "bytes": 250059350016
+    },
+    {
+      "model": "TOSHIBA HDWF180",
+      "days": 4369,
+      "failures": 0,
+      "drives": 48,
+      "bytes": 8001563222016
+    },
+    {
+      "model": "TOSHIBA MG07ACA14TA",
+      "days": 3368924,
+      "failures": 179,
+      "drives": 36925,
+      "bytes": 14000519643136
+    },
+    {
+      "model": "TOSHIBA MG07ACA14TEY",
+      "days": 89164,
+      "failures": 6,
+      "drives": 982,
+      "bytes": 14000519643136
+    },
+    {
+      "model": "TOSHIBA MG08ACA16TA",
+      "days": 3614263,
+      "failures": 102,
+      "drives": 39522,
+      "bytes": 16000900661248
+    },
+    {
+      "model": "TOSHIBA MG08ACA16TE",
+      "days": 568379,
+      "failures": 16,
+      "drives": 6228,
+      "bytes": 16000900661248
+    },
+    {
+      "model": "TOSHIBA MG08ACA16TEY",
+      "days": 439243,
+      "failures": 46,
+      "drives": 4789,
+      "bytes": 16000900661248
+    },
+    {
+      "model": "TOSHIBA MG09ACA16TE",
+      "days": 68429,
+      "failures": 2,
+      "drives": 893,
+      "bytes": 16000900661248
+    },
+    {
+      "model": "TOSHIBA MG10ACA20TE",
+      "days": 2117524,
+      "failures": 64,
+      "drives": 25171,
+      "bytes": 20000588955648
+    },
+    {
+      "model": "TOSHIBA MG11ACA16TE",
+      "days": 5489,
+      "failures": 0,
+      "drives": 75,
+      "bytes": 16000900661248
+    },
+    {
+      "model": "TOSHIBA MG11ACA24TE",
+      "days": 824903,
+      "failures": 13,
+      "drives": 9597,
+      "bytes": 24000277250048
+    },
+    {
+      "model": "TOSHIBA MQ01ABF050",
+      "days": 9466,
+      "failures": 0,
+      "drives": 99,
+      "bytes": 500107862016
+    },
+    {
+      "model": "TOSHIBA MQ01ABF050M",
+      "days": 8459,
+      "failures": 0,
+      "drives": 92,
+      "bytes": 500107862016
+    },
+    {
+      "model": "WD Blue SA510 2.5 250GB",
+      "days": 13042,
+      "failures": 0,
+      "drives": 145,
+      "bytes": 250059350016
+    },
+    {
+      "model": "WDC WD5000BPKT",
+      "days": 633,
+      "failures": 0,
+      "drives": 7,
+      "bytes": 500107862016
+    },
+    {
+      "model": "WDC WD5000LPCX",
+      "days": 3301,
+      "failures": 0,
+      "drives": 35,
+      "bytes": 500107862016
+    },
+    {
+      "model": "WDC WD5000LPVX",
+      "days": 3425,
+      "failures": 0,
+      "drives": 37,
+      "bytes": 500107862016
+    },
+    {
+      "model": "WDC WDS250G2B0A",
+      "days": 15530,
+      "failures": 0,
+      "drives": 171,
+      "bytes": 250059350016
+    },
+    {
+      "model": "WDC WUH721414ALE6L4",
+      "days": 783318,
+      "failures": 23,
+      "drives": 8548,
+      "bytes": 14000519643136
+    },
+    {
+      "model": "WDC WUH721816ALE6L0",
+      "days": 268875,
+      "failures": 32,
+      "drives": 2941,
+      "bytes": 16000900661248
+    },
+    {
+      "model": "WDC WUH721816ALE6L4",
+      "days": 2387389,
+      "failures": 74,
+      "drives": 26208,
+      "bytes": 16000900661248
+    },
+    {
+      "model": "WDC WUH722016CLE6L4",
+      "days": 3630,
+      "failures": 1,
+      "drives": 56,
+      "bytes": 16000900661248
+    },
+    {
+      "model": "WDC WUH722222ALE6L4",
+      "days": 4146339,
+      "failures": 63,
+      "drives": 45556,
+      "bytes": 22000969973760
+    },
+    {
+      "model": "WDC WUH722626ALE6L4",
+      "days": 462366,
+      "failures": 12,
+      "drives": 6958,
+      "bytes": 26000658268160
+    },
+    {
+      "model": "WUH721816ALE6L4",
+      "days": 44985,
+      "failures": 6,
+      "drives": 531,
+      "bytes": 16000900661248
+    }
+  ]
+}

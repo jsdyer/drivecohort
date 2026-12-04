@@ -1,4 +1,4 @@
-import { collectModels, comparison, exactMatch, format, history, pooledRate, readSmart } from './model.mjs';
+import { directory, filterDirectory, comparison, exactMatch, format, history, pooledRate, readSmart } from './model.mjs?v=inventory';
 
 const byId = id => document.getElementById(id);
 const text = (id, value) => { byId(id).textContent = value; };
@@ -9,7 +9,7 @@ const show = (id, visible) => { byId(id).hidden = !visible; };
 const reports = [null, null];
 const errors = ['', ''];
 const versions = [0, 0];
-let dataset, models, timeline = [], activeModel;
+let dataset, inventory, models, timeline = [], activeModel;
 const initial = 'ST12000NM0007';
 
 function drawRates() {
@@ -85,13 +85,20 @@ function selectModel(input, requestedQuarter) {
   activeModel = exactMatch(input, models);
   byId('search').value = activeModel?.model ?? input;
   text('modelname', activeModel?.model ?? input);
-  text('maker', activeModel ? activeModel.maker + '  /  ' + activeModel.tb + ' TB' : 'Exact-model search');
-  for (const id of ['quarterLabel', 'history', 'rowSource']) show(id, Boolean(activeModel));
+  text('maker', activeModel ? [activeModel.maker,size(activeModel.tb),activeModel.published?'Production tables':'Daily inventory only'].filter(Boolean).join(' / ') : 'Exact-model search');
+  drawInventory();
+  for (const id of ['quarterLabel', 'history', 'rowSource']) show(id, Boolean(activeModel?.published));
   if (!activeModel) {
     timeline = [];
     show('metrics', false);
     show('empty', true);
     text('empty', 'No matching cohort in the indexed quarters. Check the complete model number or browse indexed models.');
+    return;
+  }
+  if (!activeModel.published) {
+    timeline=[];
+    show('metrics',false); show('empty',true);
+    text('empty','Backblaze recorded this label in the daily files. The indexed production tables have no quarterly rate for it. See the counts below.');
     return;
   }
   timeline = history(dataset.quarters, activeModel.model);
@@ -188,7 +195,15 @@ byId('quarter').addEventListener('change', drawQuarter);
 byId('lookup').addEventListener('submit', e => {
   e.preventDefault();
   const query = byId('search').value.trim();
-  if (query) selectModel(query);
+  if (query) {
+    selectModel(query);
+    if(!activeModel) {
+      byId('fragment').value=query;
+      byId('capacity').value=byId('population').value='';
+      byId('browse').open=true;
+      drawDirectory();
+    }
+  }
   else byId('search').focus();
 });
 
@@ -196,26 +211,24 @@ try {
   const response = await fetch('./data/cohorts.json');
   if (!response.ok) throw Error('Unavailable snapshot');
   dataset = await response.json();
-  models = collectModels(dataset.quarters);
-  for (const item of models) {
-    const option = create('option');
-    option.value = item.model;
-    option.label = item.maker + ' · ' + item.tb + ' TB';
-    byId('models').append(option);
-    const button = create('button', item.model);
-    button.title = option.label;
-    button.addEventListener('click', () => { selectModel(item.model); byId('browse').open = false; });
-    byId('catalogue').append(button);
+  try {
+    const response=await fetch('./data/inventory.json');
+    if(!response.ok) throw Error('Inventory unavailable');
+    inventory=await response.json();
+  } catch {
+    text('inventoryEdition','The additional daily inventory could not load. Only production models are searchable.');
   }
+  models=directory(dataset.quarters,inventory?.rows ?? []);
+  setupDirectory();
   const {status, quarters} = dataset;
   text('coverage', periodLabel(quarters[0].id) + ' – ' + periodLabel(quarters.at(-1).id));
-  text('scope', status.models + ' models · ' + status.quarters + ' quarters');
+  text('scope', status.models + ' production models · ' + status.quarters + ' quarters' + (inventory?' · '+models.length+' searchable entries overall':''));
   text('edition', 'Published scope: ' + status.start + ' through ' + status.end + '. Retrieved ' + status.retrieved + ' · ' + status.rows + ' quarterly model rows.');
   const params = new URLSearchParams(location.search);
   const report = reports[1] ?? reports[0];
   const period = params.get('quarter');
   selectModel(report?.model ?? (params.get('model') || initial), report ? null : period);
-  if (!report && period && activeModel && byId('quarter').value !== period) {
+  if (!report && period && activeModel?.published && byId('quarter').value !== period) {
     const warning = create('p', 'That linked quarter is unavailable. Showing the latest published quarter for this model.');
     warning.setAttribute('role', 'status');
     byId('lookup').after(warning);
@@ -229,4 +242,62 @@ try {
 } catch {
   text('loading', 'The public cohort snapshot could not be opened. Reload the page to try again. Local report readings are still available.');
   text('coverage', 'Snapshot unavailable');
+}
+
+function size(tb) {
+  return !tb ? 'Size unavailable' : tb<1 ? Math.round(tb*1000)+' GB' : tb+' TB';
+}
+
+function setupDirectory() {
+  const extra=models.filter(m=>!m.published).length;
+  text('browseLabel','Browse all '+models.length+' entries by model or capacity'+(extra?' · '+extra+' from the daily inventory only':''));
+  if(inventory) {
+    text('inventoryEdition',periodLabel(inventory.period)+' daily archive, retrieved '+inventory.retrieved+'. This separate snapshot contains '+inventory.rows.length+' raw labels and is updated independently of the production tables.');
+  }
+  for(const item of models) byId('models').append(new Option([item.maker,size(item.tb),item.published?'Quarterly rates':'Inventory only'].filter(Boolean).join(' · '),item.model));
+  for(const tb of [...new Set(models.map(m=>m.tb).filter(Boolean))].sort((a,b)=>a-b)) byId('capacity').add(new Option(size(tb),String(tb)));
+  byId('fragment').oninput=drawDirectory;
+  byId('capacity').onchange=byId('population').onchange=drawDirectory;
+  drawDirectory();
+}
+
+function drawDirectory() {
+  const found=filterDirectory(models,byId('fragment').value,byId('capacity').value,byId('population').value);
+  text('found',found.length+' of '+models.length+' entries. Select a model to inspect its coverage.');
+  byId('catalogue').replaceChildren(...found.map(item=>{
+    const button=create('button');
+    button.append(create('strong',item.model),create('span',[item.maker,size(item.tb),item.published?'Quarterly rates':'Inventory only'].filter(Boolean).join(' · ')));
+    button.onclick=()=>{
+      selectModel(item.model);
+      byId('browse').open=false;
+      byId('modelname').tabIndex=-1;
+      byId('modelname').focus();
+    };
+    return button;
+  }));
+}
+
+function drawInventory() {
+  const panel=byId('inventory');
+  panel.replaceChildren();
+  panel.hidden=!activeModel || !inventory;
+  if(panel.hidden) return;
+  panel.append(create('h2',periodLabel(inventory.period)+' · Daily archive counts'));
+  if(!activeModel.raw.length) {
+    panel.append(create('p','No exact label match in this separate archive. The production history follows.'));
+    return;
+  }
+  panel.append(create('p','These counts cover the wider fleet, including low-exposure devices. They stay separate from published production rates. Each label is shown as recorded.'));
+  for(const row of activeModel.raw) {
+    panel.append(create('h3',row.model));
+    const list=create('dl');
+    for(const [label,value] of [['Drive-days',row.days],['Failure flags',row.failures],['Drives on the final day',row.drives]]) {
+      const group=create('div');
+      group.append(create('dt',label),create('dd',format.format(value)));
+      list.append(group);
+    }
+    panel.append(list);
+  }
+  if(!activeModel.published) panel.append(link('Link to this model','?'+new URLSearchParams({model:activeModel.model})+'#fleet'),document.createTextNode(' · '));
+  panel.append(link('Backblaze archive and methodology ↗','https://www.backblaze.com/cloud-storage/resources/hard-drive-test-data'));
 }

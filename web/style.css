@@ -563,3 +563,13 @@ footer {
 #rates .gap { border-top:1px dashed var(--sub); }
 #modelname { overflow-wrap:anywhere; scroll-margin-top:3rem; }
 #confirmLabel:not([hidden]) { display:block; margin:1rem 0; }
+#browse summary {font-size:1rem;font-weight:650;margin-top:.5rem}
+.filters,#inventory dl {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:.8rem;margin:1rem 0}
+.filters input,.filters select {display:block;width:100%;margin-top:.3rem}
+#catalogue {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));max-height:24rem;overflow:auto;padding:.35rem}
+#catalogue button {text-align:left;overflow-wrap:anywhere}
+#catalogue button:hover {background:#e5f3ed}
+#catalogue span {display:block;margin-top:.35rem;color:var(--sub);font:13px system-ui}
+#inventory h3 {font:600 1rem var(--mono);overflow-wrap:anywhere}
+#inventory dl div {border-left:3px solid var(--teal);padding-left:.8rem}
+#inventory dd {margin:0;font-size:1.45rem;font-weight:650}

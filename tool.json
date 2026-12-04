@@ -1,7 +1,7 @@
 {
   "id": "drivecohort",
   "title": "Drive Cohort",
-  "description": "Look up an exact drive model in Backblaze’s quarterly fleet history and compare two local SMART reports.",
+  "description": "Browse drive models by capacity, inspect Backblaze quarterly failure rates and daily inventory counts, or compare local SMART reports.",
   "category": "projects",
   "tags": [
     "hard drives",
@@ -18,7 +18,7 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "Backblaze’s quarterly production fleet tables supply model counts, drive-days and failures. Optional smartctl reports stay on your device.",
+    "detail": "Backblaze supplies quarterly production tables and a separately dated daily archive snapshot. Optional smartctl reports stay on your device.",
     "cadence": "Monthly",
     "probes": [
       {

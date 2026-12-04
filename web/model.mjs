@@ -13,7 +13,11 @@ export function collectModels(quarters) {
 
 export function exactMatch(input, models) {
   const name = normalize(input);
-  return models.find(m => normalize(m.model) === name || normalize(m.maker + ' ' + m.model) === name);
+  const direct = models.find(m => normalize(m.model) === name || (m.maker && normalize(m.maker + ' ' + m.model) === name));
+  if (direct) return direct;
+  if (!/\d/.test(name)) return undefined;
+  const aliases = models.filter(m => !m.published && m.raw && normalize(m.model).replace(/^(HGST|TOSHIBA|WDC|SEAGATE|SAMSUNG|MICRON) /,'') === name);
+  return aliases.length===1 ? aliases[0] : undefined;
 }
 
 export function history(quarters, model) {
@@ -68,4 +72,31 @@ export function comparison(a, b, models = []) {
   if (a.serial && b.serial && a.serial !== b.serial) return { ready: false, note: 'The reports identify different physical drives. Choose two reports from the same drive.' };
   if (a.time && b.time && a.time > b.time) return { ready: false, note: 'The second report predates the first. Swap the two files to compare them chronologically.' };
   return { ready: true, note: a.serial && b.serial ? 'Device identity matches locally.' : 'A report omits its serial number. Confirm both reports came from the same drive.' };
+}
+
+// A production label may have several distinct raw spellings. Keep their counts separate.
+export function directory(quarters, rawRows) {
+  const published = collectModels(quarters).map(m=>({...m,published:true,raw:[]}));
+  const extra = [];
+  for (const row of rawRows) {
+    const match = exactMatch(row.model,published);
+    if (match) {
+      match.raw.push(row);
+      continue;
+    }
+    const tb = row.bytes ? Number((row.bytes/1e12).toPrecision(3)) : null;
+    extra.push({model:row.model,maker:'',tb,published:false,raw:[row]});
+  }
+  return [...published,...extra].sort((a,b)=>a.model.localeCompare(b.model));
+}
+
+export function filterDirectory(items,query,capacity,scope) {
+  const terms=normalize(query).split(' ');
+  return items.filter(m=>{
+    if(capacity && String(m.tb)!==capacity) return false;
+    if(scope==='published' && !m.published) return false;
+    if(scope==='extra' && m.published) return false;
+    const haystack=normalize([m.maker,m.model,...m.raw.map(r=>r.model)].join(' '));
+    return terms.every(t=>haystack.includes(t));
+  });
 }

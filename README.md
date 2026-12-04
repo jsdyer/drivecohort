@@ -3,7 +3,7 @@
 Look up an exact disk model, inspect the quarterly failures and exposure behind its annualized failure rate, and compare readings from two local SMART reports. [Open Drive Cohort](https://coolcode.ca/drivecohort/)
 
 <!-- coolcode:guide -->
-Look up ST12000NM0007 and compare Q1 and Q2 2025. Backblaze recorded 24 failures across 92,483 drive-days in Q1 and nine across 91,801 in Q2. Bring two smartctl JSON files from the same disk to see what changed on your own device.
+Filter the model directory to 16 TB and switch between published quarterly rates and daily inventory only. For example, ST16000NM002H appears in the wider Q2 2026 archive. Look up ST12000NM0007 for a quarterly history, or compare two smartctl JSON reports locally.
 <!-- /coolcode:guide -->
 
 ## Fleet records
@@ -15,6 +15,20 @@ The launch edition covers 34 exact models and 188 model-quarter observations fro
 Backblaze counts one drive-day per observed drive per day. AFR is failures divided by drive-days, multiplied by 365 and expressed as a percentage. The published quarterly tables cover qualifying production models. Fleet size, operating conditions and age can change between periods. The data describe fleet experience and cannot establish an individual disk’s chance of imminent failure.
 
 Backblaze supplies the data. Its reuse terms require attribution, assign responsibility to anyone using the data, permit sale of derivative works, and prohibit selling the data itself. [Source data, methodology, and terms](https://www.backblaze.com/cloud-storage/resources/hard-drive-test-data)
+
+## Wider daily inventory
+
+The [drive model directory](https://coolcode.ca/drivecohort/models/) lists both populations and is included in the project sitemap. The Q2 2026 raw snapshot adds 48 inventory-only entries to the 34 models in the original production history. The combined browser has 82 entries. The underlying daily files contain 81 distinct labels, some of which also occur in the production tables. Two spellings map to the same WDC model and retain separate totals. Generic labels can cover more than one hardware variant. The directory counts entries rather than verified unique products.
+
+The archive covers all 91 days and 31,968,003 drive-days. Each label shows failure flags and the number of drives in the June 30 file. Approximate decimal capacity uses the most frequent positive reported byte size. The broader population can include boot drives, SSDs, virtual devices, testing and small groups. Exposure varies enormously. No raw rate enters the production chart or pooled calculation.
+
+The production series refreshes monthly. The wider archive is a separately dated, manually reviewed snapshot to avoid downloading gigabytes on every check. To replace it, download a complete quarterly ZIP from Backblaze, verify its published checksum and run the following from the repository root, substituting the quarter, archive path and actual UTC retrieval date.
+
+```sh
+python3 scripts/raw_snapshot.py 2026-Q2 data_Q2_2026.zip --retrieved 2026-12-04 --jobs 4 > inventory.new.json
+```
+
+After a successful run, review the totals and labels, then replace web/data/inventory.json with the new output. Review the example and figures above and update the browser test if its example disappears. Run the development checks below and push to main. The build generates models/index.html and sitemap.xml offline. The JSON preserves the archive URL and SHA-256 digest. The importer checks the full calendar, dates, binary failure flags and duplicate model/serial combinations each day. Only model aggregates are published. Use one worker on memory-constrained systems.
 
 ## Local report comparison
 
@@ -30,7 +44,7 @@ The four 2025 source tables were published as images. Their CSV transcriptions l
 
 ## Offline raw-data aggregation
 
-Download a quarter ZIP from Backblaze. Run `python3 scripts/aggregate_raw.py 2025-Q2 data_Q2_2025.zip > raw-cohorts.csv`. This streams the daily CSVs and counts model observations, observed failures and drives present on the final day of the quarter. It requires every day, verifies dates and rejects duplicate exact-model/serial combinations within a day. It writes only per-model aggregates. The raw archive includes testing and low-exposure models. The website uses Backblaze’s reviewed production tables so the two populations remain separately identifiable.
+Download a quarter ZIP from Backblaze. Run `python3 scripts/aggregate_raw.py 2025-Q2 data_Q2_2025.zip > raw-cohorts.csv`. This streams the daily CSVs and counts model observations, observed failures and drives present on the final day of the quarter. It requires every day, verifies dates and rejects duplicate exact-model/serial combinations within a day. It writes only per-model aggregates. The raw archive includes testing and low-exposure models. The website keeps these populations separate and only displays annualized rates from the reviewed production tables.
 
 ## Development
 
