@@ -1,4 +1,4 @@
-import { collectModels, comparison, exactMatch, format, history, readSmart } from './model.mjs';
+import { collectModels, comparison, exactMatch, format, history, pooledRate, readSmart } from './model.mjs';
 
 const byId = id => document.getElementById(id);
 const text = (id, value) => { byId(id).textContent = value; };
@@ -13,6 +13,11 @@ let dataset, models, timeline = [], activeModel;
 const initial = 'ST12000NM0007';
 
 function drawRates() {
+  const total = pooledRate(timeline);
+  text('pooled', total.afr === null ? 'No drive-days available.' :
+    'Across ' + total.quarters + ' of ' + timeline.length + ' indexed quarters, ' +
+    format.format(total.failures) + ' failures over ' + format.format(total.days) +
+    ' drive-days give a combined AFR of ' + total.afr.toFixed(2) + '%. Missing quarters are excluded.');
   const peak = Math.max(...timeline.map(({row}) => row?.afr ?? 0));
   const bars = timeline.map(({quarter, row}) => {
     const button = create('button');
@@ -136,7 +141,7 @@ function showReports() {
     let change = '—';
     if (left && right) {
       const delta = right.value - left.value;
-      change = (delta > 0 ? '+' : '') + display(delta, unit);
+      change = (delta > 0 ? '+' : '') + display(delta, unit === '%' ? (Math.abs(delta) === 1 ? 'percentage point' : 'percentage points') : unit);
     }
     [display(left?.value, unit), display(right?.value, unit), change].forEach(s => row.append(create('td', s)));
   }

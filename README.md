@@ -8,7 +8,7 @@ Look up ST12000NM0007 and compare Q1 and Q2 2025. Backblaze recorded 24 failures
 
 ## Fleet records
 
-[Open the Q2 2025 example](https://coolcode.ca/drivecohort/?model=ST12000NM0007&quarter=2025-Q2#fleet). Select a bar to inspect its numerator, denominator and original table. The scale resets for each model. Use the result link to share only the public model and quarter. Reading a local report never updates the address.
+[Open the Q2 2025 example](https://coolcode.ca/drivecohort/?model=ST12000NM0007&quarter=2025-Q2#fleet). Select a bar to inspect its numerator, denominator and original table. The combined AFR pools failures and drive-days across available quarters, excluding gaps. The scale resets for each model. Use the result link to share only the public model and quarter. Reading a local report never updates the address.
 
 The launch edition covers 34 exact models and 188 model-quarter observations from January 1, 2025 through June 30, 2026. Choose a quarter to see the published annualized failure rate (AFR), drive-days, failures and count at quarter end. Each table link opens the original Backblaze chart or HTML table. The data panel shows the source period, retrieval date and coverage independently. Missing models and missing quarters are marked explicitly. The comparisons retain variants such as MG08ACA16TE and MG08ACA16TEY.
 
@@ -18,7 +18,7 @@ Backblaze supplies the data. Its reuse terms require attribution, assign respons
 
 ## Local report comparison
 
-Save a JSON report using the appropriate smartctl device path, for example `smartctl -a -j /dev/sda > earlier.json`. Select that file and, optionally, a second report. The page compares available power-on time, temperature, power cycles, selected ATA raw attributes, and selected NVMe fields. A dash means that a reading was absent. Vendor-specific ATA raw units and counter resets can complicate interpretation.
+Save a JSON report using the appropriate smartctl device path, for example `smartctl -a -j /dev/sda > earlier.json`. Select that file and, optionally, a second report. The page compares available power-on time, temperature, power cycles, selected ATA raw attributes, and selected NVMe fields. Changes in NVMe spare and wear percentages are expressed in percentage points. A dash means that a reading was absent. Vendor-specific ATA raw units and counter resets can complicate interpretation.
 
 The browser matches the complete model after normalizing capitalization, whitespace and an optional separate manufacturer name. Device suffixes are preserved. Two reports with different models or different available serial numbers cannot generate a same-disk change. If either serial is missing, the page requires confirmation of the device identity before showing changes. The interface never displays serials. It reads local files in memory, sends no report content to a server and stores nothing across page loads. Clear reports releases the parsed readings.
 

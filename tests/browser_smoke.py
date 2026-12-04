@@ -14,7 +14,7 @@ class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
 
 def report(temp):
-    doc=dict(json_format_version=[1,0],model_name='ST12000NM0007',serial_number='SERIAL-ONLY-IN-READER',temperature={'current':temp})
+    doc=dict(json_format_version=[1,0],model_name='ST12000NM0007',serial_number='SERIAL-ONLY-IN-READER',temperature={'current':temp},nvme_smart_health_information_log={'percentage_used':temp})
     return {'name':'disk.json','mimeType':'application/json','buffer':json.dumps(doc).encode()}
 
 def main():
@@ -34,6 +34,7 @@ def main():
                 expect(page.locator('#modelname')).to_have_text('ST12000NM0007')
                 page.locator('#quarter').select_option('2025-Q2')
                 expect(page.locator('#afr')).to_have_text('3.58%')
+                expect(page.locator('#pooled')).to_contain_text('combined AFR')
                 expect(page.locator('#days')).to_have_text('91,801')
                 expect(page.locator('#drives')).to_have_text('1,014')
                 expect(page.locator('#failures')).to_have_text('9')
@@ -57,6 +58,7 @@ def main():
                 page.locator('#file0').set_input_files(report(33))
                 page.locator('#file1').set_input_files(report(35))
                 expect(page.locator('#reportTable')).to_contain_text('+2 °C')
+                expect(page.locator('#reportTable')).to_contain_text('+2 percentage points')
                 expect(page.locator('#reportMsg')).to_contain_text('identity matches locally')
                 assert 'SERIAL-ONLY-IN-READER' not in page.locator('body').inner_text()
                 missing=report(36)

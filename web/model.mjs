@@ -20,6 +20,13 @@ export function history(quarters, model) {
   return quarters.map(q => ({ quarter: q, row: q.rows.find(r => r.model === model) }));
 }
 
+export function pooledRate(timeline) {
+  const rows = timeline.filter(period => period.row).map(period => period.row);
+  const failures = rows.reduce((n, row) => n + row.failures, 0);
+  const days = rows.reduce((n, row) => n + row.days, 0);
+  return { quarters: rows.length, failures, days, afr: days ? failures * 36500 / days : null };
+}
+
 const finite = x => typeof x === 'number' && Number.isFinite(x);
 const counter = x => Number.isSafeInteger(x) && x >= 0;
 
