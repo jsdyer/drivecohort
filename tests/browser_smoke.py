@@ -17,6 +17,37 @@ def report(temp):
     doc=dict(json_format_version=[1,0],model_name='ST12000NM0007',serial_number='SERIAL-ONLY-IN-READER',temperature={'current':temp},nvme_smart_health_information_log={'percentage_used':temp})
     return {'name':'disk.json','mimeType':'application/json','buffer':json.dumps(doc).encode()}
 
+def check_contrast(page):
+    # Check actual computed colours, including the selected bar and its track.
+    ratios=page.evaluate("""() => {
+      const luminance=colour=>{
+        const rgb=colour.match(/[0-9]+/g).slice(0,3).map(Number).map(value=>{
+          const c=value/255;
+          return c<=.04045 ? c/12.92 : ((c+.055)/1.055)**2.4;
+        });
+        return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];
+      };
+      const ratio=(a,b)=>(Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+      const bg=node=>{
+        const colour=getComputedStyle(node).backgroundColor;
+        return colour==='rgba(0, 0, 0, 0)'?bg(node.parentElement):luminance(colour);
+      };
+      const text=['.lead','#search','#lookup button','#quarter','#afr','.stat span',
+                  '#rowSource a','#rates button[aria-pressed=true]','#rates button[aria-pressed=false]',
+                  '#trends .selected th','#trends a','#method p','.files label'];
+      const scores=text.map(selector=>{
+        const node=document.querySelector(selector);
+        return [selector,ratio(luminance(getComputedStyle(node).color),bg(node)),4.5];
+      });
+      for (const fill of document.querySelectorAll('#rates .track span')) {
+        scores.push(['rate bar',ratio(bg(fill),bg(fill.parentElement)),3]);
+      }
+      return scores;
+    }""")
+    for name,ratio,minimum in ratios:
+        assert ratio>=minimum,(name,ratio,minimum)
+
+
 def main():
     screenshots=ROOT/'browser-checks'
     screenshots.mkdir(exist_ok=True)
@@ -32,6 +63,13 @@ def main():
                 page.on('pageerror',lambda e: errors.append(str(e)))
                 page.goto(f'http://127.0.0.1:{server.server_port}/drivecohort/')
                 expect(page.locator('#modelname')).to_have_text('ST12000NM0007')
+                expect(page.locator('#chartModel')).to_contain_text('ST12000NM0007')
+                assert page.locator('.plate img').evaluate('async img=>{await img.decode();return img.naturalWidth>0}')
+                check_contrast(page)
+                page.emulate_media(media='print')
+                expect(page.locator('#history')).to_be_visible()
+                assert page.locator('html').evaluate("e=>getComputedStyle(e).backgroundColor")== 'rgb(255, 255, 255)'
+                page.emulate_media(media='screen')
                 page.locator('#browseLabel').click()
                 page.select_option('#population','extra')
                 page.fill('#fragment','Samsung SSD 850 EVO')
@@ -56,6 +94,7 @@ def main():
                 page.locator('#rates button[value="2025-Q1"]').click()
                 expect(page.locator('#afr')).to_have_text('9.47%')
                 expect(page.locator('#rates [aria-pressed=true]')).to_contain_text('9.47%')
+                expect(page.locator('#trends [aria-current=true]')).to_contain_text('9.47%')
                 page.screenshot(path=str(screenshots/'desktop.png'),full_page=True)
                 page.locator('#search').fill('MG08ACA16TEY')
                 page.locator('#search').press('Enter')
@@ -93,6 +132,9 @@ def main():
                   !el.closest('.overflow') && el.getBoundingClientRect().right > innerWidth + 1
                 ).map(el => [el.tagName,el.id,el.className,Math.round(el.getBoundingClientRect().right)])''')
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),overflows
+                page.goto(f'http://127.0.0.1:{server.server_port}/drivecohort/models/')
+                expect(page.locator('h1')).to_have_text('Drive model directory')
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                 assert not errors,errors
                 browser.close()
         finally:

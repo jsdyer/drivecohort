@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 152 110" fill="none" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="alloy" x1="0" y1="1" x2=".9" y2=".2">
+      <stop stop-color="#334353"/><stop offset=".36" stop-color="#7990a3"/>
+      <stop offset=".49" stop-color="#c7d8e4"/><stop offset=".67" stop-color="#5e7489"/>
+      <stop offset="1" stop-color="#293848"/>
+    </linearGradient>
+    <g id="bolt" stroke="#99adbd"><circle r="2.5"/><path d="m-1-1 2 2"/></g>
+  </defs>
+  <rect x="2" y="2" width="148" height="106" rx="8" fill="#172129" stroke="#8093a3" stroke-width="2"/>
+  <path d="M105 11h32v18h-22l-9 12M119 99h19V67" stroke="#586b7a"/>
+  <g transform="translate(56 55)">
+    <circle r="46" fill="url(#alloy)" stroke="#c8d4dd"/>
+    <g stroke="#1f303d" opacity=".42">
+      <circle r="42"/><circle r="39"/><circle r="35"/><circle r="31"/><circle r="27"/><circle r="23"/>
+    </g>
+    <circle r="15" fill="#19242e" stroke="#e0ebf2"/>
+    <circle r="10" stroke="#97aebf" stroke-width="3" stroke-dasharray="1 6.85"/>
+    <circle r="5" fill="url(#alloy)"/>
+  </g>
+  <path d="M126 44q18 14 9 39l-22-12-3-17z" fill="#364652" stroke="#9eb0be"/>
+  <path d="m78 39 41 18-8 14z" fill="#d6e2eb" stroke="#10171e" stroke-width="2"/>
+  <path d="m77 38 34 24" stroke="#ff924a" stroke-width="3"/>
+  <circle cx="115" cy="64" r="10" fill="#19242e" stroke="#dce6ee"/>
+  <circle cx="115" cy="64" r="5" fill="url(#alloy)"/>
+  <path d="M110 45q25-15 31 6M121 80q-6 14-24 15" stroke="#ff924a" stroke-width="3"/>
+  <g><use href="#bolt" x="10" y="10"/><use href="#bolt" x="142" y="10"/>
+    <use href="#bolt" x="10" y="100"/><use href="#bolt" x="142" y="100"/></g>
+</svg>

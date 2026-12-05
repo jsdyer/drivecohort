@@ -13,6 +13,7 @@ let dataset, inventory, models, timeline = [], activeModel;
 const initial = 'ST12000NM0007';
 
 function drawRates() {
+  text('chartModel', activeModel.model + ' · Backblaze production fleet');
   const total = pooledRate(timeline);
   text('pooled', total.afr === null ? 'No drive-days available.' :
     'Across ' + total.quarters + ' of ' + timeline.length + ' indexed quarters, ' +
@@ -59,7 +60,10 @@ function drawQuarter() {
   tbody.replaceChildren();
   for (const period of [...timeline].reverse()) {
     const tr = create('tr');
-    if (period.quarter.id === quarter.id) tr.className = 'selected';
+    if (period.quarter.id === quarter.id) {
+      tr.className = 'selected';
+      tr.setAttribute('aria-current', 'true');
+    }
     const heading = create('th', periodLabel(period.quarter.id));
     heading.scope = 'row';
     tr.append(heading);
@@ -238,7 +242,10 @@ try {
   showReports();
   show('fleet', true);
   show('loading', false);
-  if (location.hash === '#fleet') byId('fleet').scrollIntoView();
+  if (['#fleet', '#history', '#inventory'].includes(location.hash)) {
+    const section = byId(location.hash.slice(1));
+    if (!section.hidden) section.scrollIntoView();
+  }
 } catch {
   text('loading', 'The public cohort snapshot could not be opened. Reload the page to try again. Local report readings are still available.');
   text('coverage', 'Snapshot unavailable');
@@ -284,7 +291,7 @@ function drawInventory() {
   if(panel.hidden) return;
   panel.append(create('h2',periodLabel(inventory.period)+' · Daily archive counts'));
   if(!activeModel.raw.length) {
-    panel.append(create('p','No exact label match in this separate archive. The production history follows.'));
+    panel.append(create('p','No exact label match in this separate archive.'));
     return;
   }
   panel.append(create('p','These counts cover the wider fleet, including low-exposure devices. They stay separate from published production rates. Each label is shown as recorded.'));

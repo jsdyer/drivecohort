@@ -6,6 +6,10 @@ Look up an exact disk model, inspect the quarterly failures and exposure behind 
 Filter the model directory to 16 TB and switch between published quarterly rates and daily inventory only. For example, ST16000NM002H appears in the wider Q2 2026 archive. Look up ST12000NM0007 for a quarterly history, or compare two smartctl JSON reports locally.
 <!-- /coolcode:guide -->
 
+## Reading the display
+
+The main panel shows the selected model and quarter. Its orange rate matches the outlined bar and marked table row below. Steel blue bars show other quarters on the same scale. A dashed track means no published rate. A reported zero has a numeric label. The wider daily archive follows the quarterly table and includes models with no published quarterly rate. Printed pages use a light background.
+
 ## Fleet records
 
 [Open the Q2 2025 example](https://coolcode.ca/drivecohort/?model=ST12000NM0007&quarter=2025-Q2#fleet). Select a bar to inspect its numerator, denominator and original table. The combined AFR pools failures and drive-days across available quarters, excluding gaps. The scale resets for each model. Use the result link to share only the public model and quarter. Reading a local report never updates the address.

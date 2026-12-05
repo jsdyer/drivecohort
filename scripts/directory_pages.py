@@ -30,6 +30,7 @@ def publish(stage):
     target.mkdir()
     period=escape(archive['period'])
     page=f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8">
+<meta name="theme-color" content="#11171d">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Backblaze drive model directory and quarterly coverage · Drive Cohort</title>
 <meta name="description" content="Find Backblaze hard drive models with published quarterly rates and browse additional drive labels, including SSDs, in the daily archive.">
