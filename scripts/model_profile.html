@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11171d">
+<title>$title</title>
+<meta name="description" content="$description">
+<link rel="canonical" href="$url">
+<link rel="icon" href="../../platter.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../profile.css">
+<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+</head>
+<body>
+<header><div class="bar"><a class="brand" href="https://coolcode.ca/">CoolCode</a>
+<span class="sep">/</span><a href="../../">Drive Cohort</a><span class="sep">/</span><a href="../">All models</a></div></header>
+<main>
+<section class="intro">
+  <div>
+    <p class="eyebrow"><span class="pilot"></span> $maker · 16 TB · Backblaze Drive Stats</p>
+    <h1>$model failure rate</h1>
+    <p class="lead">Backblaze recorded <strong>$failures failures</strong> over <strong>$days drive-days</strong> in $count production quarters. In $quarter, the last quarter shown, the annualized rate was <strong>$recent</strong>.</p>
+  </div>
+  <div class="plate"><img src="../../platter.svg" width="152" height="110" alt="">
+    <div class="period"><span>Pooled annualized rate</span><strong>$rate</strong><small>$period</small></div>
+  </div>
+</section>
+<nav aria-label="Explore this model">
+  <a href="$open">Open $quarter in Drive Cohort</a><a href="#figures">Quarterly figures</a><a href="#compare">Compare 16 TB drives</a>
+</nav>
+<div class="panels">
+  <section class="panel">
+    <h2>Annualized failure rate by quarter</h2>
+    <p>Select a quarter to inspect the fleet. Bars start at zero and use this model’s highest rate as the scale.</p>
+    <div class="chart">$chart</div>
+  </section>
+  <section class="panel reading">
+    <p class="eyebrow">Quarter in focus · $focus</p>
+    <h2>$heading</h2>
+    <p>$reading</p>
+  </section>
+</div>
+<section id="figures" class="panel">
+  <div class="sectiontitle"><h2>Quarterly figures</h2><a download="$model-quarters.csv" href="./quarters.csv">Download CSV</a></div>
+  <p>Backblaze counted $first drives at the end of the first quarter shown and $latest at the end of the last. These snapshots can include many of the same disks. Each observed disk adds one drive-day per day.</p>
+  <p class="swipe">Scroll the table sideways for all columns.</p>
+  <div class="overflow" tabindex="0" role="region" aria-label="Quarterly production counts for $model">
+    <table>
+      <thead><tr><th scope="col">Quarter</th><th scope="col">AFR</th><th scope="col">Failures</th><th scope="col">Drive-days</th><th scope="col">End count</th><th scope="col">Backblaze</th></tr></thead>
+      <tbody>$table</tbody>
+    </table>
+  </div>
+  <p class="formula">Pooled AFR &nbsp; $failures ÷ $days × 365 × 100 = <strong>$rate</strong></p>
+  <p>Pooling gives each drive-day equal weight. Only quarters with published figures enter the calculation. An annualized failure rate (AFR) expresses failures per 100 drive-years of observation.</p>
+</section>
+<section id="compare" class="panel">
+  <h2>Four 16 TB models over the same six quarters</h2>
+  <p>Counts and annualized rates cover Q1 2025 through Q2 2026. Average age in months comes from <a href="$source">Backblaze’s Q2 2026 table</a>. Older and younger fleets can have different failure patterns.</p>
+  <p class="swipe">Scroll the table sideways for all columns.</p>
+  <div class="overflow" tabindex="0" role="region" aria-label="Six-quarter 16 TB drive comparison">
+    <table>
+      <thead><tr><th scope="col">Model</th><th scope="col">AFR</th><th scope="col">Failures</th><th scope="col">Drive-days</th><th scope="col">Maker</th><th scope="col">Avg. age (mo.)</th></tr></thead>
+      <tbody>$comparisons</tbody>
+    </table>
+  </div>
+</section>
+<section class="panel">
+  <h2>What does this mean for my drive?</h2>
+  <p>Workloads, ages and observation times can differ across groups. The rates cannot predict the life of a particular drive in a home NAS. A higher quarter alone cannot tell you when to replace a disk.</p>
+  <p>Match the full model number, including its suffix. If you have two reports for the same drive, <a href="../../#local">compare SMART readings locally</a> to see which counters changed. The files stay in your browser.</p>
+  <p>Backblaze production data retrieved $retrieved. Daily inventory flags are excluded. <a href="https://www.backblaze.com/cloud-storage/resources/hard-drive-test-data">Data and terms</a> · <a href="../../data/cohorts.json">All production rows</a></p>
+</section>
+</main>
+<footer>By Jeffrey Dyer · Data from Backblaze <a href="https://coolcode.ca/report/?tool=drivecohort" referrerpolicy="no-referrer">Report an issue</a></footer>
+</body>
+</html>

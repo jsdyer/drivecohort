@@ -4,6 +4,7 @@ Look up an exact disk model, inspect the quarterly failures and exposure behind 
 
 <!-- coolcode:guide -->
 Filter the model directory to 16 TB and switch between published quarterly rates and daily inventory only. For example, ST16000NM002H appears in the wider Q2 2026 archive. Look up ST12000NM0007 for a quarterly history, or compare two smartctl JSON reports locally.
+Compare the Toshiba MG08ACA16TE and MG08ACA16TEY histories. The 16.95% annualized rate in Q3 2025 belongs to the model ending in TEY. Open the highlighted quarter for its failure count and drive-days.
 <!-- /coolcode:guide -->
 
 ## Reading the display
@@ -19,6 +20,14 @@ The launch edition covers 34 exact models and 188 model-quarter observations fro
 Backblaze counts one drive-day per observed drive per day. AFR is failures divided by drive-days, multiplied by 365 and expressed as a percentage. The published quarterly tables cover qualifying production models. Fleet size, operating conditions and age can change between periods. The data describe fleet experience and cannot establish an individual disk’s chance of imminent failure.
 
 Backblaze supplies the data. Its reuse terms require attribution, assign responsibility to anyone using the data, permit sale of derivative works, and prohibit selling the data itself. [Source data, methodology, and terms](https://www.backblaze.com/cloud-storage/resources/hard-drive-test-data)
+
+## 16 TB histories
+
+The [model directory](https://coolcode.ca/drivecohort/models/#profiles) links to four static histories. [Seagate ST16000NM001G](https://coolcode.ca/drivecohort/models/st16000nm001g/) illustrates how exposure changes the meaning of a failure count. [Toshiba MG08ACA16TEY](https://coolcode.ca/drivecohort/models/mg08aca16tey/) isolates the effect of one unusual quarter. [MG08ACA16TE](https://coolcode.ca/drivecohort/models/mg08aca16te/) shows why the exact suffix matters. [WDC WUH721816ALE6L4](https://coolcode.ca/drivecohort/models/wuh721816ale6l4/) compares two first halves with similar drive-days.
+
+Each build derives the headline, linked chart and quarterly CSV from the full production history. The shared comparison keeps Q1 2025 through Q2 2026 fixed so all models cover the same six quarters. The average ages in months are from the [Q2 2026 production table](https://www.backblaze.com/blog/backblaze-drive-stats-for-q2-2026/#tablepress-96) only. The Toshiba note uses [Backblaze’s follow-up](https://www.backblaze.com/blog/backblaze-drive-stats-for-2025/) for context. Later published production quarters extend the model histories automatically. Missing model rows stay out of the totals.
+
+To change this selection, review each exact label, quarter, age and comparison against the original tables. Update the named models, reading and validation in `scripts/model_profiles.py`, the comparison heading in `scripts/model_profile.html` and the regression cases. Run the development checks below. The directory builder adds the selected routes to the sitemap. Keep earlier published addresses stable.
 
 ## Wider daily inventory
 

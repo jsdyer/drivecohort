@@ -1,0 +1,57 @@
+.intro h1 {text-wrap:balance;font:700 clamp(1.72rem,3.85vw,2.82rem)/1.12 var(--mono);letter-spacing:-.055em}
+.intro strong {color:var(--ink)}
+.plate {justify-content:center}
+.plate img {width:min(32%,134px)}
+.period strong {font-size:clamp(2.4rem,4.9vw,3.8rem);line-height:1.08;color:var(--signal);letter-spacing:-.06em}
+.period small {font: .88rem var(--mono)}
+.panels {display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+.panels .panel,.panel p:last-child {margin:0}
+.panel p {max-width:90ch}
+.panel .eyebrow {color:var(--signal);font-size:.76rem}
+.reading {border-top:3px solid var(--signal)}
+.reading p:not(.eyebrow) {font-size:1rem}
+.reading h2 {font-size:1.7rem;margin:1rem 0}
+.chart {display:grid;gap:4px}
+.chart a {
+  display:grid;grid-template-columns:7ch 1fr 6ch;align-items:center;gap:.7rem;
+  padding:7px 9px;min-height:36px;background:var(--well);font:.92rem var(--mono);
+  color:var(--ink);text-decoration:none;
+}
+.chart a:hover,.chart a:focus-visible {background:var(--raised);text-decoration:underline}
+.chart b {text-align:right}
+.chart span {background:var(--track)}
+.chart i {display:block;height:12px;background:var(--steel)}
+.chart .focus {background:var(--selected);color:var(--signal)}
+.focus i {background:var(--signal)}
+.panel .formula {
+  max-width:none;margin:1rem 0 .6rem;padding:1rem;background:var(--well);
+  font:1rem/1.55 var(--mono);color:var(--ink);
+}
+.formula strong,.panel small {color:var(--signal)}
+.overflow th:first-child {position:sticky;left:0;background:inherit}
+.overflow thead th:first-child {background:var(--raised)}
+.overflow tbody th {font:600 .91rem var(--mono)}
+@media(max-width:850px) {
+  .panels {grid-template-columns:minmax(0,1fr)}
+  .plate {justify-content:start}
+}
+.swipe {display:none}
+@media screen and (max-width:640px) {
+  .panel .swipe {display:block;color:var(--steel);font-size:.83rem}
+}
+@media(max-width:480px) {
+  .period small {font-size:.82rem}
+  .plate img {width:26%}
+  .reading h2 {font-size:1.38rem;margin-block:.7rem}
+  .chart a {font-size:.85rem;gap:.4rem;padding-inline:6px}
+  #compare tbody th {font-size:.79rem}
+  #compare small {display:block}
+  .panel .formula {font-size:.9rem;padding:.6rem}
+}
+@media(forced-colors:active) {
+  .chart i {background:LinkText;forced-color-adjust:none}
+}
+@media print {
+  .chart i {print-color-adjust:exact}
+  .panels {display:block}
+}

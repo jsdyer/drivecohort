@@ -135,6 +135,21 @@ def main():
                 page.goto(f'http://127.0.0.1:{server.server_port}/drivecohort/models/')
                 expect(page.locator('h1')).to_have_text('Drive model directory')
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                for width in (320, 1280):
+                    page.set_viewport_size({'width': width, 'height': 850})
+                    for model in ('ST16000NM001G', 'MG08ACA16TEY', 'MG08ACA16TE', 'WUH721816ALE6L4'):
+                        page.locator(f'.profiles a[href="./{model.lower()}/"]').click()
+                        expect(page.locator('h1')).to_have_text(f'{model} failure rate')
+                        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                        expect(page.locator('.chart a.focus')).to_be_visible()
+                        if width == 320 and model == 'MG08ACA16TEY':
+                            page.locator('.chart a.focus').click()
+                            expect(page.locator('#modelname')).to_have_text(model)
+                            expect(page.locator('#quarter')).to_have_value('2025-Q3')
+                            expect(page.locator('#afr')).to_have_text('16.95%')
+                            page.locator('nav a[href="./models/"]').click()
+                        else:
+                            page.get_by_role('link', name='All models', exact=True).click()
                 assert not errors,errors
                 browser.close()
         finally:

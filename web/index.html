@@ -7,6 +7,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Hard Drive Reliability by Model and SMART Comparison · CoolCode</title><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs?v=platter"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+<link rel="icon" href="./platter.svg" type="image/svg+xml">
 <meta name="application-name" content="{{TITLE}}">
 <link rel="canonical" href="https://coolcode.ca/drivecohort/">
 <meta property="og:title" content="Drive Cohort · Hard drive reliability by model">
@@ -16,7 +17,7 @@
 </head><body>
 <header><div class="bar"><a class="brand" href="https://coolcode.ca/">CoolCode</a><span class="sep">/</span><span>Drive Cohort</span><a class="repo" href="{{SOURCE_URL}}">Repository ↗</a></div></header>
 <main><section class="intro"><div><p class="eyebrow"><span class="pilot"></span> Backblaze Drive Stats</p><h1>Drive Cohort</h1><p class="lead">How often did a drive model fail in Backblaze’s fleet? Pick a model and a quarter to see the rate, the failure count and how long the drives were observed.</p></div><div class="plate"><img src="./platter.svg" width="152" height="110" alt=""><div class="period"><span>Fleet record</span><strong id="coverage">Loading coverage…</strong><small id="scope"></small></div></div></section>
-<nav><a href="#fleet">Fleet explorer</a><a href="./models/">Full model directory</a><a href="#local">Local SMART reports</a><a href="#method">Method &amp; sources</a></nav>
+<nav><a href="#fleet">Fleet explorer</a><a href="./models/">Full model directory</a><a href="./models/#profiles">16 TB histories</a><a href="#local">Local SMART reports</a><a href="#method">Method &amp; sources</a></nav>
 <div id="loading" role="status">Loading published fleet records…</div>
 <section id="fleet" hidden><div class="finder"><div><h2>Find a drive model</h2><p>Start with the loaded example, enter a model number or browse by capacity.</p></div>
 <form id="lookup"><label for="search">Model number</label><div class="inputrow"><input type="search" id="search" list="models" placeholder="e.g. ST12000NM0007" maxlength="140" autocomplete="off" spellcheck="false"><button>Look up</button></div><datalist id="models"></datalist></form>
