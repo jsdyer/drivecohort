@@ -69,11 +69,11 @@ function drawQuarter() {
     tr.append(heading);
     if (period.row) {
       const r = period.row;
-      for (const val of [r.afr.toFixed(2) + '%', format.format(r.failures), format.format(r.days), format.format(r.drives)]) tr.append(create('td', val));
+      for (const val of [r.afr.toFixed(2) + '%', format.format(r.failures), format.format(r.days), format.format(r.drives), r.ageMonths ?? '—']) tr.append(create('td', val));
       tr.children[1].className = 'rate';
     } else {
       const missing = create('td', 'No published cohort');
-      missing.colSpan = 4;
+      missing.colSpan = 5;
       tr.append(missing);
     }
     const cite = create('td');
@@ -242,7 +242,15 @@ try {
   showReports();
   show('fleet', true);
   show('loading', false);
-  if (['#fleet', '#history', '#inventory'].includes(location.hash)) {
+  try {
+    const {mountMatchup} = await import('./matchup.mjs');
+    mountMatchup(quarters, params, selectModel);
+  } catch {
+    // The model directory and local SMART reports remain available.
+    byId('loading').hidden = false;
+    text('loading', 'The two-group comparison is unavailable. Try the model search below.');
+  }
+  if (['#fleet', '#history', '#inventory', '#matchup', '#local', '#method'].includes(location.hash)) {
     const section = byId(location.hash.slice(1));
     if (!section.hidden) section.scrollIntoView();
   }

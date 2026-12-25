@@ -3,9 +3,24 @@
 Look up an exact disk model, inspect the quarterly failures and exposure behind its annualized failure rate, and compare readings from two local SMART reports. [Open Drive Cohort](https://coolcode.ca/drivecohort/)
 
 <!-- coolcode:guide -->
-Filter the model directory to 16 TB and switch between published quarterly rates and daily inventory only. For example, ST16000NM002H appears in the wider Q2 2026 archive. Look up ST12000NM0007 for a quarterly history, or compare two smartctl JSON reports locally.
-Compare the Toshiba MG08ACA16TE and MG08ACA16TEY histories. The 16.95% annualized rate in Q3 2025 belongs to the model ending in TEY. Open the highlighted quarter for its failure count and drive-days.
+Compare two groups of 12 TB Seagate drives. In Q1 2025 the group with 24 failures had 11.8 times the failure rate of the group with 26. Switch to **Equal time**, try another quarter, then select either model number for the original figures. Filter the directory by capacity or compare two local smartctl JSON reports.
 <!-- /coolcode:guide -->
+
+## Which hard drives failed more often?
+
+[Count failures](https://coolcode.ca/drivecohort/?pair=2025-Q1&view=count#matchup), then change to [Equal time](https://coolcode.ca/drivecohort/?pair=2025-Q1&view=rate#matchup). The two groups below come from [Backblaze’s Q1 2025 production table](https://www.backblaze.com/blog/wp-content/uploads/2025/05/Drive-Stats_Q12025_Quarterly.png). Drive-days add up the observation time across all drives in a group.
+
+| 12 TB Seagate model | Failures | Drive-days | Failures per 100,000 drive-days | Average age in months |
+|---|---:|---:|---:|---:|
+| ST12000NM0007 | 24 | 92,483 | 25.95 | 64 |
+| ST12000NM001G | 26 | 1,186,197 | 2.19 | 49.4 |
+
+The first group had fewer failures but a higher failure rate in all seven quarters from Q1 2025 through [Q3 2026](https://www.backblaze.com/blog/backblaze-drive-stats-for-q3-2026/#tablepress-106). It also had a higher average age in each of those quarters. The data cannot isolate the effect of model, age, workload or other factors. They describe one operator’s fleet and do not predict a home drive’s life.
+
+- Each equal-time bar shows failures ÷ drive-days × 100,000. The opening ratio uses unrounded counts, (24 × 1,186,197) ÷ (26 × 92,483) ≈ 11.84. A rate of zero means no failures observed in that group over the reported time.
+- Select a quarter or choose **Try two other models**. Only quarters with valid rows for both exact models enter the comparison. Ties do not count as reversals. Each view shares a zero baseline, with a scale set by the larger value in that view.
+- Copy **Link to this comparison** to keep the quarter, metric and optional pair of public model names. Reading local reports leaves this link unchanged. The default pair is defined in `web/matchup-model.mjs`.
+- Every production row now includes the average age reported by Backblaze, in months. The four verified 2025 chart transcriptions include this column. In 2026 the importer recognizes the reviewed header changes for age, failures and AFR and checks drive totals when supplied. The 2026-Q3 edition has 31 rows, 369,682 drives at quarter end, 32,898,129 drive-days and 1,170 failures.
 
 ## Reading the display
 
@@ -15,7 +30,7 @@ The main panel shows the selected model and quarter. Its orange rate matches the
 
 [Open the Q2 2025 example](https://coolcode.ca/drivecohort/?model=ST12000NM0007&quarter=2025-Q2#fleet). Select a bar to inspect its numerator, denominator and original table. The combined AFR pools failures and drive-days across available quarters, excluding gaps. The scale resets for each model. Use the result link to share only the public model and quarter. Reading a local report never updates the address.
 
-The launch edition covers 34 exact models and 188 model-quarter observations from January 1, 2025 through June 30, 2026. Choose a quarter to see the published annualized failure rate (AFR), drive-days, failures and count at quarter end. Each table link opens the original Backblaze chart or HTML table. The data panel shows the source period, retrieval date and coverage independently. Missing models and missing quarters are marked explicitly. The comparisons retain variants such as MG08ACA16TE and MG08ACA16TEY.
+The Q3 2026 edition covers 34 exact models and 219 model-quarter observations from January 1, 2025 through September 30, 2026. Choose a quarter to see the published annualized failure rate (AFR), drive-days, failures and count at quarter end. Each table link opens the original Backblaze chart or HTML table. The data panel shows the source period, retrieval date and coverage independently. Missing models and missing quarters are marked explicitly. The comparisons retain variants such as MG08ACA16TE and MG08ACA16TEY.
 
 Backblaze counts one drive-day per observed drive per day. AFR is failures divided by drive-days, multiplied by 365 and expressed as a percentage. The published quarterly tables cover qualifying production models. Fleet size, operating conditions and age can change between periods. The data describe fleet experience and cannot establish an individual disk’s chance of imminent failure.
 

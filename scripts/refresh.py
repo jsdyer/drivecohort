@@ -6,6 +6,7 @@ from hashlib import sha256
 from html.parser import HTMLParser
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from math import isfinite
 import csv
 import json
 import re
@@ -89,7 +90,11 @@ def checked(rows, total_days, failures):
         for key in ['tb', 'days', 'failures', 'drives']:
             r[key] = int(number(r[key]))
         r['afr'] = float(number(r['afr']))
-        if (not r['model'] or r['model'] in seen or r['drives'] <= 0 or r['days'] <= 0
+        if 'ageMonths' in r:
+            r['ageMonths'] = float(number(r['ageMonths']))
+            if not isfinite(r['ageMonths']) or r['ageMonths'] < 0:
+                raise ValueError(f"Check average age for {r['model']}")
+        if (not isfinite(r['afr']) or not r['model'] or r['model'] in seen or r['drives'] <= 0 or r['days'] <= 0
                 or r['tb'] <= 0 or r['failures'] < 0 or r['failures'] > r['days']
                 or abs(r['afr'] - r['failures'] * 36500 / r['days']) > 0.0051):
             raise ValueError(f"Check source row for {r['model']}")
@@ -107,15 +112,26 @@ def parse_report(page, period):
         if not all(s in section for s in (quarter.lower(), year, 'failure rate')):
             continue
         head = [x.lower() for x in table[0]]
-        if not all(s in head for s in ('model', 'size (tb)', 'drive count', 'drive days', 'afr (%)')):
+        # Backblaze shortened AFR (%) to AFR in Q3 2026. Accept only
+        # these labels and verify every percentage against the raw counts.
+        aliases = {'afr': 'afr (%)', 'avg. age (in months)': 'avg. age (months)',
+                   'drive failures': 'failures'}
+        head = [aliases.get(s, s) for s in head]
+        fields = ('mfg', 'model', 'size (tb)', 'drive count', 'drive days',
+                  'failures', 'afr (%)', 'avg. age (months)')
+        if not all(head.count(s) == 1 for s in fields):
             continue
-        indices = [head.index(s) for s in ('mfg', 'model', 'size (tb)', 'drive count', 'drive days',
-                                             'failures' if 'failures' in head else 'drive failures', 'afr (%)')]
+        indices = [head.index(s) for s in fields]
         body, totals = table[1:-1], table[-1]
         if 'totals' not in [s.lower() for s in totals]:
             raise ValueError('Missing quarterly totals')
-        rows = [dict(zip(FIELDS, (r[i] for i in indices))) for r in body]
-        return checked(rows, int(number(totals[indices[4]])), int(number(totals[indices[5]]))), anchor
+        rows = [dict(zip((*FIELDS, 'ageMonths'), (r[i] for i in indices))) for r in body]
+        checked(rows, int(number(totals[indices[4]])), int(number(totals[indices[5]])))
+        drive_total = number(totals[indices[3]])
+        # In Q1 2026 this cell was the Totals label. Later reports give a count.
+        if drive_total.lower() != 'totals' and int(drive_total) != sum(r['drives'] for r in rows):
+            raise ValueError('Published drive count does not reconcile')
+        return rows, anchor
     raise ValueError(f'No quarterly production table found for {period}. Review the source format.')
 
 
@@ -140,6 +156,11 @@ def main():
         if not discovered:
             raise ValueError('Drive Stats archive links could not be read')
         periods |= {p for p in discovered if p > max(chart_index)}
+    else:
+        for path in args.cache.glob('Q[123]-20[0-9][0-9].html'):
+            q, year = path.stem.split('-')
+            if year + '-' + q > max(chart_index):
+                periods.add(year + '-' + q)
     quarters = []
     for period in sorted(periods):
         year, q = period.split('-')

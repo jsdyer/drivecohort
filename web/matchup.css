@@ -1,0 +1,79 @@
+#matchup {
+  margin-top:1.4rem;padding:clamp(1rem,2.6vw,1.8rem);background:var(--panel);
+  border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere;
+}
+.pair-heading,.slot-title,#pair-quarters,.slot-value,.slot-stats {
+  display:flex;align-items:center;justify-content:space-between;gap:.7rem;
+}
+.pair-heading {flex-wrap:wrap;gap:.5rem}
+.pair-heading a {font-size:.9rem}
+#matchup-title {margin:0;font-size:clamp(1.45rem,3.15vw,2.05rem)}
+#matchup .eyebrow {margin:0 0 .25rem}
+#pair-intro {color:var(--sub);margin:.5rem 0 1rem}
+.pair-views {display:flex;gap:6px;margin-bottom:.9rem}
+#matchup button {
+  border:1px solid var(--edge);border-radius:5px;background:transparent;color:var(--ink);line-height:1.25;
+}
+#matchup button:is(:hover,:focus-visible):enabled:not([aria-pressed=true]) {border-color:var(--focus);color:var(--focus)}
+#matchup .pair-views [aria-pressed=true] {background:var(--ink);color:var(--base);border-color:var(--ink)}
+#pair-slots {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.drive-slot {
+  --hue:var(--signal);padding:clamp(.75rem,2vw,1.2rem);border-radius:7px;border:1px solid var(--line);
+  border-top:3px solid var(--hue);background:var(--well);
+}
+.drive-slot+.drive-slot {--hue:var(--steel)}
+.slot-title strong,.slot-title a {display:block}
+.slot-title strong {color:var(--hue);font-weight:750;font-size:1.1rem}
+.slot-title a {font:500 .92rem/1.55 var(--mono);color:var(--ink)}
+.slot-value {justify-content:start;flex-wrap:wrap;gap:0 .8rem;margin:.6rem 0;color:var(--sub);line-height:1.2}
+.slot-value span {font-size:.94rem}
+.slot-value b {font:650 clamp(1.75rem,3.3vw,2.5rem)/1.1 var(--mono);letter-spacing:-.055em;color:var(--hue)}
+.slot-track {background:var(--track);border-radius:3px;overflow:hidden}
+.slot-track>div {height:24px;background:var(--hue)}
+.drive-slot+.drive-slot .slot-track>div {
+  background:repeating-linear-gradient(115deg,var(--hue) 0 5px,#6cb2da 5px 8px);
+}
+.slot-stats {flex-direction:column;align-items:flex-start;gap:.1rem .4rem;color:var(--sub);font-size:.86rem;margin-top:.7rem}
+.pair-reading {margin:1.05rem 0}
+.pair-reading strong {display:block;font-size:1.18rem;margin-bottom:.12rem}
+.pair-reading span,#pair-streak,#matchup details p,#matchup li {color:var(--sub);font-size:.93rem}
+#pair-quarters {flex-wrap:wrap;justify-content:start;gap:.45rem}
+#pair-quarters button {padding:.4rem .75rem;font:600 .88rem/1.3 var(--mono);flex:auto}
+#pair-quarters [aria-pressed=true] {border-color:var(--signal);color:var(--signal);background:var(--selected)}
+#pair-quarters button:disabled {opacity:.6;cursor:not-allowed}
+#pair-streak {margin:.6rem 0 .95rem}
+#matchup details {border-top:1px solid var(--line)}
+#matchup summary {padding:.68rem 0;line-height:1.4}
+#pair-picker>div {display:flex;flex-wrap:wrap;align-items:end;gap:.9rem;margin:.25rem 0 .8rem}
+#pair-picker label {min-width:0;flex:1 1 220px}
+#pair-picker select {margin-top:.35rem;font:1rem var(--mono);display:block;width:100%;max-width:100%}
+#pair-calculation {padding-left:1.2rem}
+@media(max-width:750px) {
+  #pair-slots {grid-template-columns:1fr;gap:.65rem}
+  .slot-title img {width:56px;height:auto}
+  .slot-value {margin:.38rem 0}
+  .slot-track>div {height:16px}
+  .slot-stats {margin-top:.35rem}
+  .pair-views button {min-width:0;flex:1 1 0;padding:.4rem .25rem;font-size:.88rem}
+  #pair-quarters button {flex-basis:85px}
+}
+@media(max-width:390px) {
+  .slot-title img {display:none}
+  .slot-value span {font-size:.77rem}
+  .slot-stats {font-size:.75rem}
+  .slot-title strong {font-size:1rem}
+  .slot-title a {font-size:.86rem}
+  #matchup .pair-reading strong {font-size:1.05rem}
+  #pair-intro {font-size:.9rem;line-height:1.35}
+  #matchup-title {font-size:1.35rem}
+  #pair-quarters button {min-width:70px;padding-inline:.32rem;font-size:.78rem;flex-basis:72px}
+}
+@media(forced-colors:active) {
+  .slot-track>div {forced-color-adjust:none;background:ButtonText!important}
+  #matchup button[aria-pressed=true] {outline:2px solid Highlight}
+}
+@media print {
+  #matchup {break-inside:avoid}
+  .slot-track>div {print-color-adjust:exact}
+  #matchup summary,#pair-share,#matchup button[aria-pressed=false] {display:none}
+}
